@@ -2,32 +2,37 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Голос AAC">
 <title>AAC Коммуникатор — AlGePo</title>
 <style>
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; user-select: none; }
-  body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-  .speech-bar { background: #1e293b; padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #334155; min-height: 68px; }
-  .speech-txt { flex: 1; font-size: 22px; font-weight: 800; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .btn-sm { background: #334155; color: #fff; border: none; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .btn-sm:active { transform: scale(0.96); }
-  .tabs { display: flex; gap: 6px; padding: 8px 12px; background: #0f172a; overflow-x: auto; }
-  .tab { flex: 1; padding: 12px 8px; border: none; border-radius: 10px; background: #1e293b; color: #94a3b8; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #0f172a; color: #f8fafc; height: 100%; height: 100dvh; overflow: hidden; }
+  body { display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
+  .speech-bar { background: #1e293b; padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #334155; flex-shrink: 0; }
+  .speech-txt { flex: 1; font-size: 20px; font-weight: 800; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-sm { background: #334155; color: #fff; border: none; padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn-sm:active { transform: scale(0.95); }
+  .tabs { display: flex; gap: 6px; padding: 6px 10px; background: #0f172a; overflow-x: auto; flex-shrink: 0; }
+  .tab { flex: 1; padding: 10px 6px; border: none; border-radius: 10px; background: #1e293b; color: #94a3b8; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
   .tab.act { background: #3b82f6; color: #fff; }
-  .top-strip { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: #1e293b; border-top: 1px solid #334155; border-bottom: 1px solid #334155; }
-  .top-list { display: flex; flex: 1; gap: 6px; overflow: hidden; }
-  .top-chip { flex: 1; padding: 8px 6px; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .top-all-btn { background: #475569; color: #fbbf24; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap; }
-  .grid { flex: 1; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; overflow-y: auto; align-content: start; }
-  .card { border: none; border-radius: 16px; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; color: #fff; min-height: 125px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: relative; transition: transform 0.1s; }
+  .top-strip { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1e293b; border-top: 1px solid #334155; border-bottom: 1px solid #334155; flex-shrink: 0; }
+  .top-list { display: flex; flex: 1; gap: 5px; overflow: hidden; }
+  .top-chip { flex: 1; min-width: 0; padding: 8px 4px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-all-btn { background: #475569; color: #fbbf24; border: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .grid { flex: 1; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; overflow-y: auto; align-content: start; min-height: 0; }
+  .card { border: none; border-radius: 14px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: #fff; min-height: 110px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; }
   .card:active { transform: scale(0.95); }
-  .card-ico { font-size: 40px; line-height: 1; }
-  .card-lbl { font-size: 17px; font-weight: 800; text-align: center; line-height: 1.2; }
-  .card-cnt { position: absolute; top: 8px; right: 10px; font-size: 11px; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 10px; }
+  .card-ico { font-size: 36px; line-height: 1; }
+  .card-lbl { font-size: 15px; font-weight: 800; text-align: center; line-height: 1.2; }
+  .card-cnt { position: absolute; top: 6px; right: 8px; font-size: 11px; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 10px; }
   .c-red { background: #dc2626; } .c-grn { background: #16a34a; } .c-blu { background: #2563eb; } .c-org { background: #d97706; } .c-pur { background: #7c3aed; }
-  .brand-bar { text-align: center; font-size: 11px; color: #64748b; padding: 4px 0; background: #0f172a; letter-spacing: 0.5px; border-top: 1px solid #1e293b; }
-  .dock { display: flex; gap: 10px; padding: 10px 12px; background: #1e293b; border-top: 1px solid #334155; }
-  .dock-btn { flex: 1; padding: 16px 10px; border: none; border-radius: 14px; font-size: 20px; font-weight: 900; color: #fff; cursor: pointer; }
+  .brand-bar { text-align: center; font-size: 10px; color: #64748b; padding: 3px 0; background: #0f172a; letter-spacing: 0.5px; border-top: 1px solid #1e293b; flex-shrink: 0; }
+  .dock { display: flex; gap: 8px; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: #1e293b; border-top: 1px solid #334155; flex-shrink: 0; }
+  .dock-btn { flex: 1; padding: 14px 6px; border: none; border-radius: 12px; font-size: 18px; font-weight: 900; color: #fff; cursor: pointer; }
   .dock-btn:active { transform: scale(0.96); }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .modal.open { display: flex; }
@@ -39,10 +44,11 @@
 <body>
 <div class="speech-bar">
   <div class="speech-txt" id="outTxt">Нажмите на карточку...</div>
-  <button type="button" class="btn-sm" onclick="repeatLast()">🔊 Повтор</button>
+  <button type="button" class="btn-sm" onclick="repeatLast()">🔊</button>
   <button type="button" class="btn-sm" onclick="openAdd()">➕ Своя</button>
   <button type="button" class="btn-sm" onclick="openVoice()">🗣️ Голос</button>
 </div>
+
 <div class="tabs" id="tabs">
   <button type="button" class="tab act" onclick="setCat('urgent',this)">🚨 Срочно</button>
   <button type="button" class="tab" onclick="setCat('basic',this)">💧 Базовое</button>
@@ -52,7 +58,7 @@
 
 <div class="top-strip">
   <div class="top-list" id="top4"></div>
-  <button type="button" class="top-all-btn" id="topToggle" onclick="toggleTopAll()">★ Весь топ ▾</button>
+  <button type="button" class="top-all-btn" id="topToggle" onclick="toggleTopAll()">★ Топ ▾</button>
 </div>
 
 <div class="grid" id="grid"></div>
@@ -62,8 +68,9 @@
 <div class="dock">
   <button type="button" class="dock-btn c-grn" onclick="quickSay('Да')">✅ ДА</button>
   <button type="button" class="dock-btn c-org" onclick="quickSay('Нет')">❌ НЕТ</button>
-  <button type="button" class="dock-btn c-red" onclick="triggerAlarm()">🚨 ТРЕВОГА</button>
+  <button type="button" class="dock-btn c-red" onclick="triggerAlarm()">🚨 SOS</button>
 </div>
+
 <div class="modal" id="addModal">
   <div class="modal-box">
     <h3 style="margin:0">Новая карточка</h3>
@@ -92,7 +99,7 @@
 <div class="modal" id="voiceModal">
   <div class="modal-box">
     <h3 style="margin:0">Настройка голоса</h3>
-    <label style="font-size:13px;color:#94a3b8">Выберите диктора (лучшие — Natural или Google):</label>
+    <label style="font-size:13px;color:#94a3b8">Выберите диктора:</label>
     <select id="voiceSel" onchange="saveVoice()"></select>
     <label style="font-size:13px;color:#94a3b8">Скорость речи: <span id="rateVal">1.0</span></label>
     <input type="range" id="rateIn" min="0.6" max="1.4" step="0.05" value="1.0" oninput="saveVoice()">
@@ -103,6 +110,35 @@
   </div>
 </div>
 <script>
+(function setupPWA() {
+  try {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, 512, 512);
+    ctx.font = '260px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🗣️', 256, 275);
+    const iconUrl = c.toDataURL('image/png');
+
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon'; appleIcon.href = iconUrl;
+    document.head.appendChild(appleIcon);
+
+    const manifest = {
+      name: 'Голос AAC — AlGePo',
+      short_name: 'Голос AAC',
+      start_url: location.href,
+      display: 'standalone',
+      background_color: '#0f172a',
+      theme_color: '#0f172a',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const link = document.createElement('link');
+    link.rel = 'manifest'; link.href = URL.createObjectURL(blob);
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+
 const DEFAULT_CARDS = [
   { id: 1, cat: 'urgent', ico: '🤕', txt: 'Мне больно', col: 'c-red', cnt: 5 },
   { id: 2, cat: 'urgent', ico: '🆘', txt: 'Помогите срочно', col: 'c-red', cnt: 4 },
@@ -123,30 +159,20 @@ const DEFAULT_CARDS = [
 ];
 
 let cards = JSON.parse(localStorage.getItem('aac_cards_v1') || 'null') || DEFAULT_CARDS;
-let curCat = 'urgent';
-let showAllTop = false;
-let lastPhrase = '';
-let allVoices = [];
+let curCat = 'urgent', showAllTop = false, lastPhrase = '', allVoices = [];
 let savedVoiceName = localStorage.getItem('aac_voice_name') || '';
 let savedRate = parseFloat(localStorage.getItem('aac_voice_rate') || '1.0');
 
-function saveStore() {
-  localStorage.setItem('aac_cards_v1', JSON.stringify(cards));
-}
+function saveStore() { localStorage.setItem('aac_cards_v1', JSON.stringify(cards)); }
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
-  allVoices = window.speechSynthesis.getVoices().filter(function(v) {
-    return v.lang.toLowerCase().includes('ru');
-  });
+  allVoices = window.speechSynthesis.getVoices().filter(function(v) { return v.lang.toLowerCase().includes('ru'); });
   const sel = document.getElementById('voiceSel');
   if (!sel) return;
   sel.innerHTML = '';
   allVoices.forEach(function(v) {
-    const opt = document.createElement('option');
-    opt.value = v.name;
-    opt.textContent = v.name;
-    sel.appendChild(opt);
+    const opt = document.createElement('option'); opt.value = v.name; opt.textContent = v.name; sel.appendChild(opt);
   });
   if (!savedVoiceName && allVoices.length > 0) {
     const best = allVoices.find(function(v) {
@@ -159,10 +185,7 @@ function loadVoices() {
   if (rIn) { rIn.value = savedRate; document.getElementById('rateVal').textContent = savedRate; }
 }
 
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = loadVoices;
-  loadVoices();
-}
+if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
 
 function openVoice() { loadVoices(); document.getElementById('voiceModal').classList.add('open'); }
 function closeVoice() { document.getElementById('voiceModal').classList.remove('open'); }
@@ -180,8 +203,7 @@ function speak(text) {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ru-RU';
-    u.rate = savedRate;
+    u.lang = 'ru-RU'; u.rate = savedRate;
     const chosen = allVoices.find(function(v) { return v.name === savedVoiceName; });
     if (chosen) u.voice = chosen;
     window.speechSynthesis.speak(u);
@@ -197,16 +219,13 @@ function triggerAlarm() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioCtx();
     [0, 0.25, 0.5].forEach(function(delay) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(880, ctx.currentTime + delay);
       osc.frequency.linearRampToValueAtTime(580, ctx.currentTime + delay + 0.2);
       gain.gain.setValueAtTime(0.4, ctx.currentTime + delay);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + delay);
-      osc.stop(ctx.currentTime + delay + 0.22);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.22);
     });
   } catch (e) {}
 }
@@ -214,16 +233,12 @@ function hitCard(id) {
   const item = cards.find(function(x) { return x.id === id; });
   if (!item) return;
   item.cnt = (item.cnt || 0) + 1;
-  saveStore();
-  speak(item.txt);
-  renderTop4();
-  renderGrid();
+  saveStore(); speak(item.txt); renderTop4(); renderGrid();
 }
 
 function setCat(cat, btn) {
-  curCat = cat;
-  showAllTop = false;
-  document.getElementById('topToggle').textContent = '★ Весь топ ▾';
+  curCat = cat; showAllTop = false;
+  document.getElementById('topToggle').textContent = '★ Топ ▾';
   document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('act'); });
   if (btn) btn.classList.add('act');
   renderGrid();
@@ -231,7 +246,7 @@ function setCat(cat, btn) {
 
 function toggleTopAll() {
   showAllTop = !showAllTop;
-  document.getElementById('topToggle').textContent = showAllTop ? '✕ Закрыть топ' : '★ Весь топ ▾';
+  document.getElementById('topToggle').textContent = showAllTop ? '✕ Закрыть' : '★ Топ ▾';
   document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('act'); });
   renderGrid();
 }
@@ -242,8 +257,7 @@ function renderTop4() {
   const box = document.getElementById('top4');
   box.innerHTML = '';
   top4.forEach(function(item) {
-    const b = document.createElement('button');
-    b.type = 'button';
+    const b = document.createElement('button'); b.type = 'button';
     b.className = 'top-chip ' + item.col;
     b.innerHTML = '<span>' + item.ico + '</span><span>' + item.txt + '</span>';
     b.onclick = function() { hitCard(item.id); };
@@ -254,16 +268,12 @@ function renderTop4() {
 function renderGrid() {
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
-  let list = [];
-  if (showAllTop) {
-    list = cards.slice().sort(function(a, b) { return (b.cnt || 0) - (a.cnt || 0); });
-  } else {
-    list = cards.filter(function(item) { return item.cat === curCat; });
-  }
+  const list = showAllTop
+    ? cards.slice().sort(function(a, b) { return (b.cnt || 0) - (a.cnt || 0); })
+    : cards.filter(function(item) { return item.cat === curCat; });
 
   list.forEach(function(item) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
+    const btn = document.createElement('button'); btn.type = 'button';
     btn.className = 'card ' + item.col;
     const badge = showAllTop ? '<span class="card-cnt">★ ' + (item.cnt || 0) + '</span>' : '';
     btn.innerHTML = badge + '<div class="card-ico">' + item.ico + '</div><div class="card-lbl">' + item.txt + '</div>';
@@ -284,9 +294,7 @@ function saveCard() {
   cards.push({ id: Date.now(), cat: cat, ico: ico, txt: txt, col: col, cnt: 1 });
   saveStore();
   document.getElementById('newTxt').value = '';
-  closeAdd();
-  renderTop4();
-  renderGrid();
+  closeAdd(); renderTop4(); renderGrid();
 }
 
 renderTop4();
