@@ -12,33 +12,37 @@
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; background: #0f172a; color: #f8fafc; height: 100%; height: 100dvh; overflow: hidden; }
   body { display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); }
-  .speech-bar { background: #1e293b; padding: 10px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #334155; flex-shrink: 0; }
-  .speech-txt { flex: 1; font-size: 20px; font-weight: 800; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .speech-bar { background: #1e293b; padding: 10px 12px; display: flex; align-items: center; gap: 6px; border-bottom: 2px solid #334155; flex-shrink: 0; }
+  .speech-txt { flex: 1; font-size: 19px; font-weight: 800; color: #38bdf8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .btn-sm { background: #334155; color: #fff; border: none; padding: 9px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   .btn-sm:active { transform: scale(0.95); }
-  .tabs { display: flex; gap: 6px; padding: 6px 10px; background: #0f172a; overflow-x: auto; flex-shrink: 0; }
-  .tab { flex: 1; padding: 10px 6px; border: none; border-radius: 10px; background: #1e293b; color: #94a3b8; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .btn-sm.edit-on { background: #ef4444; }
+  .tabs { display: flex; gap: 6px; padding: 10px 10px 6px; background: #0f172a; overflow-x: auto; flex-shrink: 0; }
+  .tab { flex: 1; padding: 10px 10px; border: none; border-radius: 10px; background: #1e293b; color: #94a3b8; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap; position: relative; }
   .tab.act { background: #3b82f6; color: #fff; }
   .top-strip { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1e293b; border-top: 1px solid #334155; border-bottom: 1px solid #334155; flex-shrink: 0; }
   .top-list { display: flex; flex: 1; gap: 5px; overflow: hidden; }
-  .top-chip { flex: 1; min-width: 0; padding: 8px 4px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-chip { flex: 1; min-width: 0; padding: 8px 4px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
   .top-all-btn { background: #475569; color: #fbbf24; border: none; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-  .grid { flex: 1; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; overflow-y: auto; align-content: start; min-height: 0; }
-  .card { border: none; border-radius: 14px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: #fff; min-height: 110px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; }
+  .grid { flex: 1; padding: 12px 10px 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; overflow-y: auto; align-content: start; min-height: 0; }
+  .card { border: none; border-radius: 14px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; color: #fff; min-height: 110px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); position: relative; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
   .card:active { transform: scale(0.95); }
   .card-ico { font-size: 36px; line-height: 1; }
   .card-lbl { font-size: 15px; font-weight: 800; text-align: center; line-height: 1.2; }
   .card-cnt { position: absolute; top: 6px; right: 8px; font-size: 11px; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 10px; }
-  .c-red { background: #dc2626; } .c-grn { background: #16a34a; } .c-blu { background: #2563eb; } .c-org { background: #d97706; } .c-pur { background: #7c3aed; }
+  .del-btn { position: absolute; top: -6px; right: -6px; width: 26px; height: 26px; border-radius: 50%; background: #ef4444; color: #fff; border: 2px solid #0f172a; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
   .brand-bar { text-align: center; font-size: 10px; color: #64748b; padding: 3px 0; background: #0f172a; letter-spacing: 0.5px; border-top: 1px solid #1e293b; flex-shrink: 0; }
   .dock { display: flex; gap: 8px; padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); background: #1e293b; border-top: 1px solid #334155; flex-shrink: 0; }
   .dock-btn { flex: 1; padding: 14px 6px; border: none; border-radius: 12px; font-size: 18px; font-weight: 900; color: #fff; cursor: pointer; }
   .dock-btn:active { transform: scale(0.96); }
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; padding: 16px; z-index: 10; }
   .modal.open { display: flex; }
-  .modal-box { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; }
-  .modal-box input[type="text"], .modal-box select { padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 16px; width: 100%; }
+  .modal-box { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+  .modal-box input[type="text"], .modal-box select { padding: 11px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; width: 100%; }
   .modal-box input[type="range"] { width: 100%; accent-color: #3b82f6; }
+  .swatches { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; flex-shrink: 0; }
+  .col-pick { width: 42px; height: 34px; border: none; background: none; cursor: pointer; padding: 0; }
 </style>
 </head>
 <body>
@@ -46,15 +50,10 @@
   <div class="speech-txt" id="outTxt">Нажмите на карточку...</div>
   <button type="button" class="btn-sm" onclick="repeatLast()">🔊</button>
   <button type="button" class="btn-sm" onclick="openAdd()">➕ Своя</button>
-  <button type="button" class="btn-sm" onclick="openVoice()">🗣️ Голос</button>
+  <button type="button" class="btn-sm" id="editBtn" onclick="toggleEdit()">✏️</button>
+  <button type="button" class="btn-sm" onclick="openVoice()">🗣️</button>
 </div>
-
-<div class="tabs" id="tabs">
-  <button type="button" class="tab act" onclick="setCat('urgent',this)">🚨 Срочно</button>
-  <button type="button" class="tab" onclick="setCat('basic',this)">💧 Базовое</button>
-  <button type="button" class="tab" onclick="setCat('reply',this)">💬 Ответы</button>
-  <button type="button" class="tab" onclick="setCat('state',this)">😊 Состояние</button>
-</div>
+<div class="tabs" id="tabs"></div>
 
 <div class="top-strip">
   <div class="top-list" id="top4"></div>
@@ -66,30 +65,30 @@
 <div class="brand-bar">Created by <b>AlGePo</b></div>
 
 <div class="dock">
-  <button type="button" class="dock-btn c-grn" onclick="quickSay('Да')">✅ ДА</button>
-  <button type="button" class="dock-btn c-org" onclick="quickSay('Нет')">❌ НЕТ</button>
-  <button type="button" class="dock-btn c-red" onclick="triggerAlarm()">🚨 SOS</button>
+  <button type="button" class="dock-btn" style="background:#16a34a" onclick="quickSay('Да')">✅ ДА</button>
+  <button type="button" class="dock-btn" style="background:#d97706" onclick="quickSay('Нет')">❌ НЕТ</button>
+  <button type="button" class="dock-btn" style="background:#dc2626" onclick="triggerAlarm()">🚨 SOS</button>
 </div>
 
 <div class="modal" id="addModal">
   <div class="modal-box">
     <h3 style="margin:0">Новая карточка</h3>
-    <input type="text" id="newTxt" placeholder="Текст фразы (например: Включите свет)">
-    <input type="text" id="newIco" placeholder="Эмодзи (например: 💡)" value="💬">
-    <select id="newCat">
-      <option value="urgent">Категория: Срочно</option>
-      <option value="basic" selected>Категория: Базовое</option>
-      <option value="reply">Категория: Ответы</option>
-      <option value="state">Категория: Состояние</option>
-    </select>
-    <select id="newCol">
-      <option value="c-grn">Цвет: Зелёный (действие)</option>
-      <option value="c-red">Цвет: Красный (срочно)</option>
-      <option value="c-blu">Цвет: Синий (состояние)</option>
-      <option value="c-org">Цвет: Оранжевый (обращение)</option>
-      <option value="c-pur">Цвет: Фиолетовый (разное)</option>
-    </select>
-    <div style="display:flex;gap:10px">
+    <input type="text" id="newTxt" placeholder="Текст фразы (например: Принести таблетки)">
+    <input type="text" id="newIco" placeholder="Эмодзи (например: 💊)" value="💬">
+    <select id="newCatSel" onchange="toggleNewCatInput()"></select>
+    <input type="text" id="newCatName" placeholder="Название новой категории (напр. 💊 Лекарства)" style="display:none">
+    <div style="font-size:12px;color:#94a3b8">Выберите или задайте свой цвет:</div>
+    <div class="swatches">
+      <div class="swatch" style="background:#16a34a" onclick="setCol('#16a34a')"></div>
+      <div class="swatch" style="background:#dc2626" onclick="setCol('#dc2626')"></div>
+      <div class="swatch" style="background:#2563eb" onclick="setCol('#2563eb')"></div>
+      <div class="swatch" style="background:#d97706" onclick="setCol('#d97706')"></div>
+      <div class="swatch" style="background:#7c3aed" onclick="setCol('#7c3aed')"></div>
+      <div class="swatch" style="background:#db2777" onclick="setCol('#db2777')"></div>
+      <div class="swatch" style="background:#0d9488" onclick="setCol('#0d9488')"></div>
+      <input type="color" id="newCol" class="col-pick" value="#16a34a" title="Свой цвет">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
       <button type="button" class="btn-sm" style="flex:1;background:#16a34a" onclick="saveCard()">Сохранить</button>
       <button type="button" class="btn-sm" style="flex:1" onclick="closeAdd()">Отмена</button>
     </div>
@@ -118,18 +117,12 @@
     ctx.font = '260px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('🗣️', 256, 275);
     const iconUrl = c.toDataURL('image/png');
-
     const appleIcon = document.createElement('link');
     appleIcon.rel = 'apple-touch-icon'; appleIcon.href = iconUrl;
     document.head.appendChild(appleIcon);
-
     const manifest = {
-      name: 'Голос AAC — AlGePo',
-      short_name: 'Голос AAC',
-      start_url: location.href,
-      display: 'standalone',
-      background_color: '#0f172a',
-      theme_color: '#0f172a',
+      name: 'Голос AAC — AlGePo', short_name: 'Голос AAC', start_url: location.href,
+      display: 'standalone', background_color: '#0f172a', theme_color: '#0f172a',
       icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
     };
     const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -139,31 +132,42 @@
   } catch (e) {}
 })();
 
-const DEFAULT_CARDS = [
-  { id: 1, cat: 'urgent', ico: '🤕', txt: 'Мне больно', col: 'c-red', cnt: 5 },
-  { id: 2, cat: 'urgent', ico: '🆘', txt: 'Помогите срочно', col: 'c-red', cnt: 4 },
-  { id: 3, cat: 'urgent', ico: '🫁', txt: 'Трудно дышать', col: 'c-red', cnt: 2 },
-  { id: 4, cat: 'urgent', ico: '👨‍⚕️', txt: 'Позовите врача', col: 'c-red', cnt: 3 },
-  { id: 5, cat: 'basic', ico: '💧', txt: 'Хочу пить', col: 'c-grn', cnt: 10 },
-  { id: 6, cat: 'basic', ico: '🍲', txt: 'Хочу есть', col: 'c-grn', cnt: 8 },
-  { id: 7, cat: 'basic', ico: '🚻', txt: 'Нужно в туалет', col: 'c-grn', cnt: 7 },
-  { id: 8, cat: 'basic', ico: '🛏️', txt: 'Помогите лечь удобнее', col: 'c-grn', cnt: 3 },
-  { id: 9, cat: 'reply', ico: '🙏', txt: 'Спасибо', col: 'c-org', cnt: 9 },
-  { id: 10, cat: 'reply', ico: '⏳', txt: 'Подождите секунду', col: 'c-org', cnt: 4 },
-  { id: 11, cat: 'reply', ico: '🤷', txt: 'Я не знаю', col: 'c-org', cnt: 3 },
-  { id: 12, cat: 'reply', ico: '👋', txt: 'Подойдите ко мне', col: 'c-org', cnt: 6 },
-  { id: 13, cat: 'state', ico: '🥶', txt: 'Мне холодно', col: 'c-blu', cnt: 4 },
-  { id: 14, cat: 'state', ico: '🥵', txt: 'Мне жарко', col: 'c-blu', cnt: 4 },
-  { id: 15, cat: 'state', ico: '😴', txt: 'Я устал, хочу спать', col: 'c-blu', cnt: 5 },
-  { id: 16, cat: 'state', ico: '👍', txt: 'Всё хорошо', col: 'c-blu', cnt: 6 }
+const DEFAULT_CATS = [
+  { id: 'urgent', title: '🚨 Срочно' },
+  { id: 'basic', title: '💧 Базовое' },
+  { id: 'reply', title: '💬 Ответы' },
+  { id: 'state', title: '😊 Состояние' }
 ];
 
-let cards = JSON.parse(localStorage.getItem('aac_cards_v1') || 'null') || DEFAULT_CARDS;
-let curCat = 'urgent', showAllTop = false, lastPhrase = '', allVoices = [];
+const DEFAULT_CARDS = [
+  { id: 1, cat: 'urgent', ico: '🤕', txt: 'Мне больно', col: '#dc2626', cnt: 5 },
+  { id: 2, cat: 'urgent', ico: '🆘', txt: 'Помогите срочно', col: '#dc2626', cnt: 4 },
+  { id: 3, cat: 'urgent', ico: '🫁', txt: 'Трудно дышать', col: '#dc2626', cnt: 2 },
+  { id: 4, cat: 'urgent', ico: '👨‍⚕️', txt: 'Позовите врача', col: '#dc2626', cnt: 3 },
+  { id: 5, cat: 'basic', ico: '💧', txt: 'Хочу пить', col: '#16a34a', cnt: 10 },
+  { id: 6, cat: 'basic', ico: '🍲', txt: 'Хочу есть', col: '#16a34a', cnt: 8 },
+  { id: 7, cat: 'basic', ico: '🚻', txt: 'Нужно в туалет', col: '#16a34a', cnt: 7 },
+  { id: 8, cat: 'basic', ico: '🛏️', txt: 'Помогите лечь удобнее', col: '#16a34a', cnt: 3 },
+  { id: 9, cat: 'reply', ico: '🙏', txt: 'Спасибо', col: '#d97706', cnt: 9 },
+  { id: 10, cat: 'reply', ico: '⏳', txt: 'Подождите секунду', col: '#d97706', cnt: 4 },
+  { id: 11, cat: 'reply', ico: '🤷', txt: 'Я не знаю', col: '#d97706', cnt: 3 },
+  { id: 12, cat: 'reply', ico: '👋', txt: 'Подойдите ко мне', col: '#d97706', cnt: 6 },
+  { id: 13, cat: 'state', ico: '🥶', txt: 'Мне холодно', col: '#2563eb', cnt: 4 },
+  { id: 14, cat: 'state', ico: '🥵', txt: 'Мне жарко', col: '#2563eb', cnt: 4 },
+  { id: 15, cat: 'state', ico: '😴', txt: 'Я устал, хочу спать', col: '#2563eb', cnt: 5 },
+  { id: 16, cat: 'state', ico: '👍', txt: 'Всё хорошо', col: '#2563eb', cnt: 6 }
+];
+
+let cats = JSON.parse(localStorage.getItem('aac_cats_v2') || 'null') || DEFAULT_CATS;
+let cards = JSON.parse(localStorage.getItem('aac_cards_v2') || 'null') || DEFAULT_CARDS;
+let curCat = cats.at(0).id, showAllTop = false, editMode = false, lastPhrase = '', allVoices = [];
 let savedVoiceName = localStorage.getItem('aac_voice_name') || '';
 let savedRate = parseFloat(localStorage.getItem('aac_voice_rate') || '1.0');
 
-function saveStore() { localStorage.setItem('aac_cards_v1', JSON.stringify(cards)); }
+function saveStore() {
+  localStorage.setItem('aac_cats_v2', JSON.stringify(cats));
+  localStorage.setItem('aac_cards_v2', JSON.stringify(cards));
+}
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
@@ -229,26 +233,72 @@ function triggerAlarm() {
     });
   } catch (e) {}
 }
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('editBtn');
+  if (btn) btn.classList.toggle('edit-on', editMode);
+  renderTabs();
+  renderGrid();
+}
+
+function deleteCard(e, id) {
+  e.stopPropagation();
+  if (!confirm('Удалить эту карточку?')) return;
+  cards = cards.filter(function(x) { return x.id !== id; });
+  saveStore();
+  renderTop4();
+  renderGrid();
+}
+
+function deleteCat(e, catId) {
+  e.stopPropagation();
+  if (cats.length <= 1) { alert('Нельзя удалить последнюю категорию'); return; }
+  if (!confirm('Удалить категорию и все карточки в ней?')) return;
+  cats = cats.filter(function(c) { return c.id !== catId; });
+  cards = cards.filter(function(x) { return x.cat !== catId; });
+  if (curCat === catId) curCat = cats.at(0).id;
+  saveStore();
+  renderTabs();
+  renderTop4();
+  renderGrid();
+}
+
+function renderTabs() {
+  const box = document.getElementById('tabs');
+  box.innerHTML = '';
+  cats.forEach(function(cat) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab' + (!showAllTop && curCat === cat.id ? ' act' : '');
+    b.textContent = cat.title;
+    if (editMode) {
+      const del = document.createElement('span');
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.onclick = function(e) { deleteCat(e, cat.id); };
+      b.appendChild(del);
+    }
+    b.onclick = function() {
+      curCat = cat.id; showAllTop = false;
+      document.getElementById('topToggle').textContent = '★ Топ ▾';
+      renderTabs(); renderGrid();
+    };
+    box.appendChild(b);
+  });
+}
+
 function hitCard(id) {
+  if (editMode) return;
   const item = cards.find(function(x) { return x.id === id; });
   if (!item) return;
   item.cnt = (item.cnt || 0) + 1;
   saveStore(); speak(item.txt); renderTop4(); renderGrid();
 }
 
-function setCat(cat, btn) {
-  curCat = cat; showAllTop = false;
-  document.getElementById('topToggle').textContent = '★ Топ ▾';
-  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('act'); });
-  if (btn) btn.classList.add('act');
-  renderGrid();
-}
-
 function toggleTopAll() {
   showAllTop = !showAllTop;
   document.getElementById('topToggle').textContent = showAllTop ? '✕ Закрыть' : '★ Топ ▾';
-  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('act'); });
-  renderGrid();
+  renderTabs(); renderGrid();
 }
 
 function renderTop4() {
@@ -258,7 +308,8 @@ function renderTop4() {
   box.innerHTML = '';
   top4.forEach(function(item) {
     const b = document.createElement('button'); b.type = 'button';
-    b.className = 'top-chip ' + item.col;
+    b.className = 'top-chip';
+    b.style.background = item.col;
     b.innerHTML = '<span>' + item.ico + '</span><span>' + item.txt + '</span>';
     b.onclick = function() { hitCard(item.id); };
     box.appendChild(b);
@@ -274,29 +325,79 @@ function renderGrid() {
 
   list.forEach(function(item) {
     const btn = document.createElement('button'); btn.type = 'button';
-    btn.className = 'card ' + item.col;
-    const badge = showAllTop ? '<span class="card-cnt">★ ' + (item.cnt || 0) + '</span>' : '';
+    btn.className = 'card';
+    btn.style.background = item.col;
+    const badge = (showAllTop && !editMode) ? '<span class="card-cnt">★ ' + (item.cnt || 0) + '</span>' : '';
     btn.innerHTML = badge + '<div class="card-ico">' + item.ico + '</div><div class="card-lbl">' + item.txt + '</div>';
+    if (editMode) {
+      const del = document.createElement('span');
+      del.className = 'del-btn';
+      del.textContent = '✕';
+      del.onclick = function(e) { deleteCard(e, item.id); };
+      btn.appendChild(del);
+    }
     btn.onclick = function() { hitCard(item.id); };
     grid.appendChild(btn);
   });
 }
 
-function openAdd() { document.getElementById('addModal').classList.add('open'); }
+function setCol(hex) { const el = document.getElementById('newCol'); if (el) el.value = hex; }
+
+function toggleNewCatInput() {
+  const sel = document.getElementById('newCatSel');
+  const inp = document.getElementById('newCatName');
+  if (sel && inp) inp.style.display = (sel.value === '__new__') ? 'block' : 'none';
+}
+
+function openAdd() {
+  const sel = document.getElementById('newCatSel');
+  sel.innerHTML = '';
+  cats.forEach(function(c) {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = 'Категория: ' + c.title;
+    if (c.id === curCat) o.selected = true;
+    sel.appendChild(o);
+  });
+  const addOpt = document.createElement('option');
+  addOpt.value = '__new__'; addOpt.textContent = '➕ Создать новую категорию...';
+  sel.appendChild(addOpt);
+  document.getElementById('newCatName').style.display = 'none';
+  document.getElementById('newCatName').value = '';
+  document.getElementById('addModal').classList.add('open');
+}
+
 function closeAdd() { document.getElementById('addModal').classList.remove('open'); }
 
 function saveCard() {
-  const txt = document.getElementById('newTxt').value.trim();
-  const ico = document.getElementById('newIco').value.trim() || '💬';
-  const cat = document.getElementById('newCat').value;
-  const col = document.getElementById('newCol').value;
-  if (!txt) return;
-  cards.push({ id: Date.now(), cat: cat, ico: ico, txt: txt, col: col, cnt: 1 });
+  const txtEl = document.getElementById('newTxt');
+  const icoEl = document.getElementById('newIco');
+  const selEl = document.getElementById('newCatSel');
+  const catNameEl = document.getElementById('newCatName');
+  const colEl = document.getElementById('newCol');
+
+  const txt = txtEl ? txtEl.value.trim() : '';
+  if (!txt) { alert('Введите текст фразы для карточки!'); if (txtEl) txtEl.focus(); return; }
+
+  let catId = selEl ? selEl.value : curCat;
+  if (catId === '__new__') {
+    const newTitle = catNameEl ? catNameEl.value.trim() : '';
+    if (!newTitle) { alert('Введите название новой категории!'); if (catNameEl) catNameEl.focus(); return; }
+    catId = 'cat_' + Date.now();
+    cats.push({ id: catId, title: newTitle });
+  }
+
+  const ico = (icoEl && icoEl.value.trim()) ? icoEl.value.trim() : '💬';
+  const col = colEl ? colEl.value : '#16a34a';
+
+  cards.push({ id: Date.now(), cat: catId, ico: ico, txt: txt, col: col, cnt: 1 });
+  curCat = catId; showAllTop = false;
   saveStore();
-  document.getElementById('newTxt').value = '';
-  closeAdd(); renderTop4(); renderGrid();
+  if (txtEl) txtEl.value = '';
+  closeAdd();
+  renderTabs(); renderTop4(); renderGrid();
 }
 
+renderTabs();
 renderTop4();
 renderGrid();
 </script>
