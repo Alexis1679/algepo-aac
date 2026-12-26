@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Голос AAC">
+<link rel="manifest" href="./manifest.json">
 <title>AAC Коммуникатор — AlGePo</title>
 <style>
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -54,22 +55,17 @@
   <button type="button" class="btn-sm" onclick="openVoice()">🗣️</button>
 </div>
 <div class="tabs" id="tabs"></div>
-
 <div class="top-strip">
   <div class="top-list" id="top4"></div>
   <button type="button" class="top-all-btn" id="topToggle" onclick="toggleTopAll()">★ Топ ▾</button>
 </div>
-
 <div class="grid" id="grid"></div>
-
 <div class="brand-bar">Created by <b>AlGePo</b></div>
-
 <div class="dock">
   <button type="button" class="dock-btn" style="background:#16a34a" onclick="quickSay('Да')">✅ ДА</button>
   <button type="button" class="dock-btn" style="background:#d97706" onclick="quickSay('Нет')">❌ НЕТ</button>
   <button type="button" class="dock-btn" style="background:#dc2626" onclick="triggerAlarm()">🚨 SOS</button>
 </div>
-
 <div class="modal" id="addModal">
   <div class="modal-box">
     <h3 style="margin:0">Новая карточка</h3>
@@ -94,11 +90,10 @@
     </div>
   </div>
 </div>
-
 <div class="modal" id="voiceModal">
   <div class="modal-box">
     <h3 style="margin:0">Настройка голоса</h3>
-    <label style="font-size:13px;color:#94a3b8">Выберите диктора:</label>
+    <label style="font-size:13px;color:#94a3b8">Выберите диктора (офлайн помечены [Офлайн]):</label>
     <select id="voiceSel" onchange="saveVoice()"></select>
     <label style="font-size:13px;color:#94a3b8">Скорость речи: <span id="rateVal">1.0</span></label>
     <input type="range" id="rateIn" min="0.6" max="1.4" step="0.05" value="1.0" oninput="saveVoice()">
@@ -109,26 +104,28 @@
   </div>
 </div>
 <script>
-(function setupPWA() {
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+
+(function setAppleIcon() {
   try {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, 512, 512);
-    ctx.font = '260px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.font = '260px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillText('🗣️', 256, 275);
-    const iconUrl = c.toDataURL('image/png');
     const appleIcon = document.createElement('link');
-    appleIcon.rel = 'apple-touch-icon'; appleIcon.href = iconUrl;
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.href = c.toDataURL('image/png');
     document.head.appendChild(appleIcon);
-    const manifest = {
-      name: 'Голос AAC — AlGePo', short_name: 'Голос AAC', start_url: location.href,
-      display: 'standalone', background_color: '#0f172a', theme_color: '#0f172a',
-      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const link = document.createElement('link');
-    link.rel = 'manifest'; link.href = URL.createObjectURL(blob);
-    document.head.appendChild(link);
   } catch (e) {}
 })();
 
@@ -160,7 +157,11 @@ const DEFAULT_CARDS = [
 
 let cats = JSON.parse(localStorage.getItem('aac_cats_v2') || 'null') || DEFAULT_CATS;
 let cards = JSON.parse(localStorage.getItem('aac_cards_v2') || 'null') || DEFAULT_CARDS;
-let curCat = cats.at(0).id, showAllTop = false, editMode = false, lastPhrase = '', allVoices = [];
+let curCat = cats[0].id;
+let showAllTop = false;
+let editMode = false;
+let lastPhrase = '';
+let allVoices = [];
 let savedVoiceName = localStorage.getItem('aac_voice_name') || '';
 let savedRate = parseFloat(localStorage.getItem('aac_voice_rate') || '1.0');
 
@@ -171,28 +172,47 @@ function saveStore() {
 
 function loadVoices() {
   if (!('speechSynthesis' in window)) return;
-  allVoices = window.speechSynthesis.getVoices().filter(function(v) { return v.lang.toLowerCase().includes('ru'); });
+  allVoices = window.speechSynthesis.getVoices().filter(function(v) {
+    return v.lang.toLowerCase().includes('ru');
+  });
   const sel = document.getElementById('voiceSel');
   if (!sel) return;
   sel.innerHTML = '';
   allVoices.forEach(function(v) {
-    const opt = document.createElement('option'); opt.value = v.name; opt.textContent = v.name; sel.appendChild(opt);
+    const opt = document.createElement('option');
+    opt.value = v.name;
+    opt.textContent = (v.localService ? '[Офлайн] ' : '') + v.name;
+    sel.appendChild(opt);
   });
   if (!savedVoiceName && allVoices.length > 0) {
-    const best = allVoices.find(function(v) {
+    const offlineFirst = allVoices.find(function(v) { return v.localService; });
+    const best = offlineFirst || allVoices.find(function(v) {
       return v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Dmitry') || v.name.includes('Svetlana');
     });
     if (best) savedVoiceName = best.name;
   }
   if (savedVoiceName) sel.value = savedVoiceName;
   const rIn = document.getElementById('rateIn');
-  if (rIn) { rIn.value = savedRate; document.getElementById('rateVal').textContent = savedRate; }
+  if (rIn) {
+    rIn.value = savedRate;
+    document.getElementById('rateVal').textContent = savedRate;
+  }
 }
 
-if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
 
-function openVoice() { loadVoices(); document.getElementById('voiceModal').classList.add('open'); }
-function closeVoice() { document.getElementById('voiceModal').classList.remove('open'); }
+function openVoice() {
+  loadVoices();
+  document.getElementById('voiceModal').classList.add('open');
+}
+
+function closeVoice() {
+  document.getElementById('voiceModal').classList.remove('open');
+}
+
 function saveVoice() {
   savedVoiceName = document.getElementById('voiceSel').value;
   savedRate = parseFloat(document.getElementById('rateIn').value);
@@ -205,17 +225,28 @@ function speak(text) {
   lastPhrase = text;
   document.getElementById('outTxt').textContent = text;
   if ('speechSynthesis' in window) {
+    if (allVoices.length === 0) loadVoices();
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ru-RU'; u.rate = savedRate;
-    const chosen = allVoices.find(function(v) { return v.name === savedVoiceName; });
+    u.lang = 'ru-RU';
+    u.rate = savedRate;
+    let chosen = allVoices.find(function(v) { return v.name === savedVoiceName; });
+    if (!navigator.onLine && chosen && !chosen.localService) {
+      const localFallback = allVoices.find(function(v) { return v.localService; });
+      if (localFallback) chosen = localFallback;
+    }
     if (chosen) u.voice = chosen;
     window.speechSynthesis.speak(u);
   }
 }
 
-function repeatLast() { if (lastPhrase) speak(lastPhrase); }
-function quickSay(text) { speak(text); }
+function repeatLast() {
+  if (lastPhrase) speak(lastPhrase);
+}
+
+function quickSay(text) {
+  speak(text);
+}
 
 function triggerAlarm() {
   speak('Внимание! Срочно нужна помощь!');
@@ -223,13 +254,16 @@ function triggerAlarm() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     const ctx = new AudioCtx();
     [0, 0.25, 0.5].forEach(function(delay) {
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(880, ctx.currentTime + delay);
       osc.frequency.linearRampToValueAtTime(580, ctx.currentTime + delay + 0.2);
       gain.gain.setValueAtTime(0.4, ctx.currentTime + delay);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.22);
     });
   } catch (e) {}
 }
@@ -252,11 +286,14 @@ function deleteCard(e, id) {
 
 function deleteCat(e, catId) {
   e.stopPropagation();
-  if (cats.length <= 1) { alert('Нельзя удалить последнюю категорию'); return; }
+  if (cats.length <= 1) {
+    alert('Нельзя удалить последнюю категорию');
+    return;
+  }
   if (!confirm('Удалить категорию и все карточки в ней?')) return;
   cats = cats.filter(function(c) { return c.id !== catId; });
   cards = cards.filter(function(x) { return x.cat !== catId; });
-  if (curCat === catId) curCat = cats.at(0).id;
+  if (curCat === catId) curCat = cats[0].id;
   saveStore();
   renderTabs();
   renderTop4();
@@ -279,9 +316,11 @@ function renderTabs() {
       b.appendChild(del);
     }
     b.onclick = function() {
-      curCat = cat.id; showAllTop = false;
+      curCat = cat.id;
+      showAllTop = false;
       document.getElementById('topToggle').textContent = '★ Топ ▾';
-      renderTabs(); renderGrid();
+      renderTabs();
+      renderGrid();
     };
     box.appendChild(b);
   });
@@ -292,13 +331,17 @@ function hitCard(id) {
   const item = cards.find(function(x) { return x.id === id; });
   if (!item) return;
   item.cnt = (item.cnt || 0) + 1;
-  saveStore(); speak(item.txt); renderTop4(); renderGrid();
+  saveStore();
+  speak(item.txt);
+  renderTop4();
+  renderGrid();
 }
 
 function toggleTopAll() {
   showAllTop = !showAllTop;
   document.getElementById('topToggle').textContent = showAllTop ? '✕ Закрыть' : '★ Топ ▾';
-  renderTabs(); renderGrid();
+  renderTabs();
+  renderGrid();
 }
 
 function renderTop4() {
@@ -307,7 +350,8 @@ function renderTop4() {
   const box = document.getElementById('top4');
   box.innerHTML = '';
   top4.forEach(function(item) {
-    const b = document.createElement('button'); b.type = 'button';
+    const b = document.createElement('button');
+    b.type = 'button';
     b.className = 'top-chip';
     b.style.background = item.col;
     b.innerHTML = '<span>' + item.ico + '</span><span>' + item.txt + '</span>';
@@ -324,7 +368,8 @@ function renderGrid() {
     : cards.filter(function(item) { return item.cat === curCat; });
 
   list.forEach(function(item) {
-    const btn = document.createElement('button'); btn.type = 'button';
+    const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'card';
     btn.style.background = item.col;
     const badge = (showAllTop && !editMode) ? '<span class="card-cnt">★ ' + (item.cnt || 0) + '</span>' : '';
@@ -341,7 +386,10 @@ function renderGrid() {
   });
 }
 
-function setCol(hex) { const el = document.getElementById('newCol'); if (el) el.value = hex; }
+function setCol(hex) {
+  const el = document.getElementById('newCol');
+  if (el) el.value = hex;
+}
 
 function toggleNewCatInput() {
   const sel = document.getElementById('newCatSel');
@@ -354,19 +402,23 @@ function openAdd() {
   sel.innerHTML = '';
   cats.forEach(function(c) {
     const o = document.createElement('option');
-    o.value = c.id; o.textContent = 'Категория: ' + c.title;
+    o.value = c.id;
+    o.textContent = 'Категория: ' + c.title;
     if (c.id === curCat) o.selected = true;
     sel.appendChild(o);
   });
   const addOpt = document.createElement('option');
-  addOpt.value = '__new__'; addOpt.textContent = '➕ Создать новую категорию...';
+  addOpt.value = '__new__';
+  addOpt.textContent = '➕ Создать новую категорию...';
   sel.appendChild(addOpt);
   document.getElementById('newCatName').style.display = 'none';
   document.getElementById('newCatName').value = '';
   document.getElementById('addModal').classList.add('open');
 }
 
-function closeAdd() { document.getElementById('addModal').classList.remove('open'); }
+function closeAdd() {
+  document.getElementById('addModal').classList.remove('open');
+}
 
 function saveCard() {
   const txtEl = document.getElementById('newTxt');
@@ -376,12 +428,20 @@ function saveCard() {
   const colEl = document.getElementById('newCol');
 
   const txt = txtEl ? txtEl.value.trim() : '';
-  if (!txt) { alert('Введите текст фразы для карточки!'); if (txtEl) txtEl.focus(); return; }
+  if (!txt) {
+    alert('Введите текст фразы для карточки!');
+    if (txtEl) txtEl.focus();
+    return;
+  }
 
   let catId = selEl ? selEl.value : curCat;
   if (catId === '__new__') {
     const newTitle = catNameEl ? catNameEl.value.trim() : '';
-    if (!newTitle) { alert('Введите название новой категории!'); if (catNameEl) catNameEl.focus(); return; }
+    if (!newTitle) {
+      alert('Введите название новой категории!');
+      if (catNameEl) catNameEl.focus();
+      return;
+    }
     catId = 'cat_' + Date.now();
     cats.push({ id: catId, title: newTitle });
   }
@@ -390,11 +450,14 @@ function saveCard() {
   const col = colEl ? colEl.value : '#16a34a';
 
   cards.push({ id: Date.now(), cat: catId, ico: ico, txt: txt, col: col, cnt: 1 });
-  curCat = catId; showAllTop = false;
+  curCat = catId;
+  showAllTop = false;
   saveStore();
   if (txtEl) txtEl.value = '';
   closeAdd();
-  renderTabs(); renderTop4(); renderGrid();
+  renderTabs();
+  renderTop4();
+  renderGrid();
 }
 
 renderTabs();
